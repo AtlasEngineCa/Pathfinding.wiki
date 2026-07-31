@@ -12,7 +12,7 @@ controller.moveTo(target, List.of(
 ```
 
 Blocks are named with Minestom's `Block` constants and compared by identity, so
-block state is ignored and a modded block never collides with a vanilla one of
+block state is ignored and a modded block never collides with a built-in one of
 the same short name.
 
 ## Shapes

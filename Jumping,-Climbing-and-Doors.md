@@ -42,7 +42,7 @@ not cover it.
 
 ## Planned climbing
 
-Vanilla ground A* generates no vertical edges through ladders, vines,
+Standard ground A* generates no vertical edges through ladders, vines,
 scaffolding or aligned open trapdoors, so built-in profiles keep this off.
 
 ```java
@@ -59,7 +59,7 @@ validated.
 
 ## Doors and gates
 
-`STANDARD` matches vanilla exactly: open doors, never close them.
+`STANDARD` uses the default behavior: open doors, never close them.
 
 ```java
 MobTraversalProfile polite = MobTraversalProfile.builder("polite")
