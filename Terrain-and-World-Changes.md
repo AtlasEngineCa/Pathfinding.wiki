@@ -37,8 +37,19 @@ to walk, so this is cheap even on a busy server.
 If you already have block-change plumbing:
 
 ```java
-navigation.notifyBlockChanged(point);
+navigation.notifyBlockChanged(instance, point);
 ```
+
+Only controllers whose entity is in that instance react. Either call is safe
+from any thread: an affected controller replans on its own next `tick()`, which
+is also where its `RouteReplanEvent` fires.
+
+## Unloaded chunks
+
+A search treats chunks that are not loaded as solid. A route toward them ends
+at the edge of loaded terrain as `PARTIAL`, with `routeStop()` reading
+`TERRAIN_UNLOADED`, rather than failing. Nothing replans automatically when the
+chunks load; call `moveTo` again when they do.
 
 Watch it happen:
 

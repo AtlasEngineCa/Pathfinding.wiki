@@ -4,12 +4,12 @@
 
 | Package | Contents |
 | --- | --- |
-| `ca.atlasengine.pathfinding` | `NavigationSystem`, `EntityNavigationController`, the async service, plans, options, debug renderer |
+| `ca.atlasengine.pathfinding` | `NavigationSystem`, `EntityNavigationController`, the async service, plans, options, `EntityTargets`, debug renderer |
 | `.profile` | what a mob is: `NavigationProfile`, capabilities, built-in profiles, modifiers |
-| `.search` | what you ask for: requests, limits, cancellation, the pathfinders |
+| `.search` | what you ask for: requests, cancellation, the pathfinders |
 | `.result` | what you get back: `PathResult`, `PathStatus`, `PathStop`, `PathNode` |
 | `.event` | the event node and its events |
-| `.metrics` | `NavigationMetrics`, snapshots, latency distributions |
+| `.metrics` | `NavigationMetrics`, snapshots, latency distributions, `SpliceCounts` |
 | `.terrain` | `TerrainType`, block classification, block tags, mob traversal profiles |
 | `.influence` | request-scoped influences and navigation areas |
 | `.adaptive` | the opt-in shared mesh |

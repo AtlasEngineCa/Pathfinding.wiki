@@ -3,27 +3,29 @@
 To feed your own movement system instead of the built-in follower.
 
 ```java
-PathResult path = new DiscreteGroundPathfinder().findPath(
-        instance,
-        entity.getPosition(),
-        destination,
-        entity.getBoundingBox(),
-        MobTraversalProfile.DEFAULT,
-        GroundSearchLimits.ofPathLength(64),
-        GroundCapabilities.STANDARD,
-        SearchControl.NONE);
+NavigationRequest request = NavigationRequest.builder(
+                instance,
+                entity.getPosition(),
+                destination,
+                entity.getBoundingBox(),
+                BuiltinNavigationProfiles.forEntity(entity))
+        .maxPathLength(64)
+        .build();
+
+PathResult path = new EntityPathfinder().findPath(request, SearchControl.NONE);
 
 if (path.found()) {
     for (PathNode node : path.nodes()) feed(node.asVec());
 }
 ```
 
-`PathNode` positions are the entity bottom-center; the first is the snapped
-start. An unreachable goal returns `PARTIAL` with the best route found.
+`EntityPathfinder` searches every navigation mode, so the profile decides
+whether this walks, swims or flies. `PathNode` positions are the entity
+bottom-center; the first is the snapped start. An unreachable goal returns
+`PARTIAL` with the best route found. A request refuses non-finite coordinates
+when it is built.
 
-Entity-aware searching across every navigation mode uses `EntityPathfinder`
-with a `NavigationRequest`. Several destinations can share one frontier and one
-budget:
+Several destinations can share one frontier and one budget:
 
 ```java
 PathResult result = new EntityPathfinder()
@@ -45,8 +47,10 @@ it, which is what decides whether retrying is worth anything.
 | `FRONTIER_TRUNCATED` | a budget, deadline or cancellation ended it with cells still open |
 | `LENGTH_BOUNDED` | open set emptied only because `maxPathLength` withheld cells |
 | `NOT_SEARCHED` | shed, invalid, or replayed from a cache |
+| `TERRAIN_UNLOADED` | open set emptied, but the search ran into chunks that are not loaded |
 
-Only `FRONTIER_EXHAUSTED` describes the world; the others describe your budget.
+Only `FRONTIER_EXHAUSTED` describes the world; the others describe your budget,
+or, for `TERRAIN_UNLOADED`, the part of the world that is loaded.
 
 ```java
 if (!result.found() && result.stop() == PathStop.FRONTIER_EXHAUSTED) {

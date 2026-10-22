@@ -25,7 +25,7 @@ navigation.eventNode().addChild(
 | `NavigationStuckEvent` | cannot walk its route |
 | `TargetUnreachableEvent` | no further search reaches the target |
 | `NavigationFailedEvent` | the navigation failed |
-| `NavigationCancelledEvent` | cancelled, including by `close()` |
+| `NavigationCancelledEvent` | a navigation in progress was cancelled, including by `close()`; a finished one keeps its outcome |
 | `PathComputedEvent` | a route was adopted; `status()`, `stop()`, `nodes()` |
 | `PathShedEvent` | shed by backpressure; `retryTick()` |
 | `RouteReplanEvent` | a replan was decided; see `reason()` below |

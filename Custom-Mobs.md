@@ -32,8 +32,10 @@ NavigationProfile profile =
                 .avoidSun(true)
                 .build();
 
-EntityNavigationController controller =
-        navigation.controller(entity, profile, 0.2);
+EntityNavigationController controller = navigation.controllerBuilder(entity)
+        .profile(profile)
+        .movementPerTick(0.2)
+        .build();
 ```
 
 Every flag defaults to false, so a built profile states only what it turns on.

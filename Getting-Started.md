@@ -22,10 +22,14 @@ route until the replacement lands, so a chased target never stands still.
 
 ```java
 public void update(long time) {
-    controller.moveTo(player.getPosition());   // fine every tick
+    controller.moveTo(EntityTargets.supportedPosition(player));   // fine every tick
     controller.tick();
 }
 ```
+
+`EntityTargets.supportedPosition` anchors a target to the block it stands on,
+so a player sneaking over an edge is chased onto the edge rather than into the
+air beside it.
 
 ## Knowing what it is doing
 
@@ -48,6 +52,11 @@ switch (controller.state()) {
 - **`STUCK`** — the follower could not walk a route it was given. Unwedge the
   mob.
 
+`targetUnreachable()` is only proof when `routeStop()` reads
+`FRONTIER_EXHAUSTED`. Chunks that are not loaded count as solid, so a mob
+heading into them stops at the edge with `routeStop()` reading
+`TERRAIN_UNLOADED`: call `moveTo` again once they load.
+
 A follower that reported `targetUnreachable()` is never later relabelled
 `STUCK`.
 
@@ -57,8 +66,13 @@ because `COMPLETED` persists. [[Reacting to Navigation]] does it for you.
 ## Choosing a speed
 
 ```java
-navigation.controller(mob, 0.18);            // blocks per tick
+navigation.controllerBuilder(mob)
+        .movementPerTick(0.18)                // blocks per tick
+        .build();
 ```
+
+The builder also takes a fixed `profile(...)`, an `executionMode(...)`, and the
+mob AI's own `startNodeRandom(...)`.
 
 Or set the default for every controller the system makes:
 
