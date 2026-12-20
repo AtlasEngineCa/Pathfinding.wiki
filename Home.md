@@ -19,7 +19,7 @@ That is the whole everyday API. Everything else is opt-in.
 
 ```kotlin
 repositories { maven("https://reposilite.atlasengine.ca/public") }
-dependencies { implementation("ca.atlasengine:pathfinding:13.0.0") }
+dependencies { implementation("ca.atlasengine:pathfinding:13.1.0") }
 ```
 
 Latest version: [reposilite.atlasengine.ca](https://reposilite.atlasengine.ca/#/public/ca/atlasengine/pathfinding)
