@@ -52,6 +52,11 @@ switch (controller.state()) {
 - **`STUCK`** — the follower could not walk a route it was given. Unwedge the
   mob.
 
+Neither is reported lightly. A search that only ran out of budget is repeated
+at twice and then four times its range before the goal is given up on, and a
+follower that stops making headway gets fresh searches from where it actually
+stands before it is called stuck.
+
 `targetUnreachable()` is only proof when `routeStop()` reads
 `FRONTIER_EXHAUSTED`. Chunks that are not loaded count as solid, so a mob
 heading into them stops at the edge with `routeStop()` reading

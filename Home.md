@@ -19,7 +19,7 @@ That is the whole everyday API. Everything else is opt-in.
 
 ```kotlin
 repositories { maven("https://reposilite.atlasengine.ca/public") }
-dependencies { implementation("ca.atlasengine:pathfinding:9.1.0") }
+dependencies { implementation("ca.atlasengine:pathfinding:13.0.0") }
 ```
 
 Latest version: [reposilite.atlasengine.ca](https://reposilite.atlasengine.ca/#/public/ca/atlasengine/pathfinding)
@@ -35,7 +35,7 @@ Latest version: [reposilite.atlasengine.ca](https://reposilite.atlasengine.ca/#/
 **Shaping behaviour**
 
 4. **[[Zones and Influences]]** — keep mobs out of a sphere, price a swamp, pin them to roads
-5. **[[Jumping, Climbing and Doors]]** — gaps, ladders, and mobs that close doors behind them
+5. **[[Jumping, Climbing and Doors]]** — gaps, ladders, and mobs that open every door, gate and trapdoor
 6. **[[Custom Mobs]]** — your own terrain costs, capabilities and block types
 
 **Going deeper**

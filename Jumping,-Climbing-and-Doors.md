@@ -42,8 +42,8 @@ not cover it.
 
 ## Planned climbing
 
-Standard ground A* generates no vertical edges through ladders, vines,
-scaffolding or aligned open trapdoors, so built-in profiles keep this off.
+Standard ground A* generates no vertical edges through ladders, vines or
+aligned open trapdoors, so built-in profiles keep this off.
 
 ```java
 controller.moveTo(target, NavigationModifiers.builder()
@@ -57,17 +57,57 @@ vertical edge-cost multiplier. Plans contain `CLIMB` nodes and pass straight to
 direction restrictions, ladder-facing offsets and the bounding box are all
 validated.
 
-## Doors and gates
+To a mob that does not climb, a ladder is a thin plate on one side of its
+cell: it walks past where its body fits beside the plate and never through
+it. Scaffolding is solid to everyone. Minestom gives it a full collision
+frame, so it is stood on and walked around, not climbed.
 
-`STANDARD` uses the default behavior: open doors, never close them.
+## Doors, gates and trapdoors
+
+What a mob may open is a set of block families:
+
+| `OpenableBlockFamily` | Blocks |
+| --- | --- |
+| `DOOR` | wooden and copper doors |
+| `TRAPDOOR` | wooden and copper trapdoors |
+| `FENCE_GATE` | every fence gate |
+| `IRON_DOOR` | the iron door |
+| `IRON_TRAPDOOR` | the iron trapdoor |
+
+`STANDARD` is `DOOR` alone, and is what built-in door-opening mobs use.
+`EVERYTHING` is all five: a mob no door, gate or trapdoor keeps out.
 
 ```java
+// One trip
+controller.moveTo(target, NavigationModifiers.builder()
+        .blockManipulation(BlockManipulationCapabilities.EVERYTHING)
+        .canPassDoors(true)
+        .build());
+
+// Always, and tidy about it
 MobTraversalProfile polite = MobTraversalProfile.builder("polite")
         .from(base.mobProfile())
-        .blockManipulation(BlockManipulationCapabilities.STANDARD.closingBehind())
+        .blockManipulation(BlockManipulationCapabilities.EVERYTHING.closingBehind())
         .build();
+
+// Pick families
+BlockManipulationCapabilities.of(OpenableBlockFamily.DOOR, OpenableBlockFamily.FENCE_GATE);
 ```
 
-Trapdoors, fence gates and closing behind are explicit extensions. Iron doors
-and iron trapdoors are never manipulated, and a door left outside the
-configured close range is forgotten rather than closed.
+- The planner routes through a closed block of a family the mob opens, and
+  the follower sets it open as the mob arrives. Nothing else is touched: a mob
+  with `DOOR` and `TRAPDOOR` still treats iron as a wall.
+- A door opens as one thing. A mob too short to reach the upper half still
+  opens both halves.
+- Flying mobs open what is in their way too.
+- Opening a trapdoor stands it upright. The planner reads every openable in
+  the state the follower leaves it in, so a route never goes through a panel
+  the mob's own opening would put across it.
+- `closingBehind()` closes what the mob opened once it has passed; a door left
+  outside the configured close range is forgotten rather than closed.
+- To a mob that does not open it, an openable is terrain: a closed door is a
+  wall, a trapdoor lying flat is walked over, and one standing upright is
+  hopped only where there is head room to do it.
+- Minestom has no redstone, so nothing but your own code decides who opens an
+  iron door. The iron families are that decision.
+

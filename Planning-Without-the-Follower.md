@@ -59,6 +59,11 @@ if (!result.found() && result.stop() == PathStop.FRONTIER_EXHAUSTED) {
 ```
 
 The controller republishes this as `routeStop()` and `targetUnreachable()`.
+It also acts on it: at the end of a partial route whose search stopped on
+`FRONTIER_TRUNCATED` or `LENGTH_BOUNDED`, it searches again at twice and then
+four times the range before reporting the target unreachable. Driving your own
+searches, that retry is yours to make with `maxPathLength` and
+`maxVisitedMultiplier`.
 
 ## Reusable plans
 
